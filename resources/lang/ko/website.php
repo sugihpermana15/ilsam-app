@@ -464,6 +464,10 @@ return [
 
         'apply' => [
             'breadcrumb_title' => '지원',
+            'session_expired' => '양식을 작성하는 동안 세션이 만료되었습니다. 입력한 정보는 아래에 남아 있으니 CV를 다시 첨부한 후 제출해 주세요.',
+            'too_many_attempts' => '짧은 시간에 너무 많이 시도했습니다. 1분 후 다시 제출해 주세요.',
+            'upload_too_large' => '업로드한 파일이 너무 큽니다. 2MB 이하의 PDF CV를 업로드해 주세요.',
+            'cv_scan_unavailable' => '지금은 CV를 확인할 수 없습니다. 몇 분 후 다시 시도하거나 HR 팀에 이메일로 CV를 보내 주세요.',
             'errors_required' => '필수 항목을 모두 입력해 주세요.',
             'card' => [
                 'title' => '지원자 양식',

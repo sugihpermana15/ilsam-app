@@ -464,6 +464,10 @@ return [
 
         'apply' => [
             'breadcrumb_title' => 'Apply',
+            'session_expired' => 'Your session expired while filling in the form. Your details are kept below: please attach your CV again and resubmit.',
+            'too_many_attempts' => 'Too many attempts in a short time. Please wait one minute and submit again.',
+            'upload_too_large' => 'The uploaded file is too large. Please upload a PDF CV of at most 2MB.',
+            'cv_scan_unavailable' => 'We could not check your CV right now. Please try again in a few minutes, or email your CV to our HR team.',
             'errors_required' => 'Please complete the required fields.',
             'card' => [
                 'title' => 'Candidate Form',

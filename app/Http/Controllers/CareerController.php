@@ -110,9 +110,13 @@ class CareerController extends Controller
 
   public function submitApplication(Request $request)
   {
+    // Only require reCAPTCHA when both keys are set. The form shows the widget
+    // only when the site key exists; requiring it with just the secret set
+    // would reject every applicant with "Please verify that you are not a robot".
     $recaptchaEnabled = (bool) config('career_security.recaptcha.enabled');
     $recaptchaSecret = (string) config('services.recaptcha.secret');
-    $needsRecaptcha = $recaptchaEnabled && $recaptchaSecret !== '';
+    $recaptchaSiteKey = (string) config('services.recaptcha.site_key');
+    $needsRecaptcha = $recaptchaEnabled && $recaptchaSecret !== '' && $recaptchaSiteKey !== '';
 
     $validated = $request->validate([
       'job_id' => ['nullable', 'string', 'max:36'],
@@ -178,7 +182,7 @@ class CareerController extends Controller
       }
       if ($scan === 'error' && (bool) config('career_security.antivirus.fail_closed')) {
         return back()->withInput()->withErrors([
-          'cv' => 'CV scan failed. Please try again later.',
+          'cv' => __('website.career.apply.cv_scan_unavailable'),
         ]);
       }
     }

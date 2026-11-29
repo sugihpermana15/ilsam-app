@@ -464,6 +464,10 @@ return [
 
         'apply' => [
             'breadcrumb_title' => 'Lamar',
+            'session_expired' => 'Sesi Anda berakhir saat mengisi formulir. Data Anda tetap tersimpan di bawah: silakan lampirkan CV lagi lalu kirim ulang.',
+            'too_many_attempts' => 'Terlalu banyak percobaan dalam waktu singkat. Silakan tunggu satu menit lalu kirim lagi.',
+            'upload_too_large' => 'Berkas yang diunggah terlalu besar. Silakan unggah CV PDF maksimal 2MB.',
+            'cv_scan_unavailable' => 'CV Anda belum dapat diperiksa saat ini. Silakan coba lagi beberapa menit lagi, atau kirim CV melalui email ke tim HR kami.',
             'errors_required' => 'Mohon lengkapi data yang wajib diisi.',
             'card' => [
                 'title' => 'Form Kandidat',

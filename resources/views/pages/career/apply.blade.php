@@ -427,6 +427,7 @@
                                   form.dataset.waitingForRecaptcha = 'false';
                                   clientError.textContent = 'Verification is unavailable. Please refresh the page and try again.';
                                   clientError.classList.remove('d-none');
+                                  if (window.applyFormResetSubmit) window.applyFormResetSubmit();
                                   return;
                                 }
 
@@ -445,6 +446,7 @@
                                     form.dataset.waitingForRecaptcha = 'false';
                                     clientError.textContent = 'Verification failed. Please refresh the page and try again.';
                                     clientError.classList.remove('d-none');
+                                    if (window.applyFormResetSubmit) window.applyFormResetSubmit();
                                   });
                                 });
                               });
@@ -501,6 +503,16 @@
       }
 
       if (form && submitBtn) {
+        var submitBtnHtml = submitBtn.innerHTML;
+
+        // Lets the reCAPTCHA v3 script re-enable the button if verification fails,
+        // otherwise the applicant is stuck on a spinning, disabled button.
+        window.applyFormResetSubmit = function () {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          submitBtn.innerHTML = submitBtnHtml;
+        };
+
         form.addEventListener('submit', function () {
           if (form.dataset.waitingForRecaptcha === 'true') return;
           if (submitBtn.disabled) return;
